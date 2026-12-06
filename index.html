@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Money Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PERSONAL FINANCE</p>
+      <h1>My Money Manager</h1>
+      <p class="muted">A simple place to keep track of your money.</p>
+    </div>
+    <div class="month-box">
+      <label for="month">Month</label>
+      <input type="month" id="month">
+    </div>
+  </header>
+
+  <main>
+    <section class="salary-panel panel">
+      <div>
+        <h2>Monthly salary</h2>
+        <p class="muted">Enter your take-home salary for this month.</p>
+      </div>
+      <div class="salary-input">
+        <span>Rs.</span>
+        <input id="salary" type="number" min="0" step="0.01" placeholder="0.00">
+        <button id="saveSalary" class="button primary">Save salary</button>
+      </div>
+    </section>
+
+    <section class="summary-grid">
+      <article class="summary-card income">
+        <span>Monthly income</span><strong id="incomeTotal">Rs. 0.00</strong>
+      </article>
+      <article class="summary-card expense">
+        <span>Total expenses</span><strong id="expenseTotal">Rs. 0.00</strong>
+      </article>
+      <article class="summary-card balance">
+        <span>Remaining balance</span><strong id="balanceTotal">Rs. 0.00</strong>
+      </article>
+      <article class="summary-card savings">
+        <span>Saved / invested</span><strong id="savedTotal">Rs. 0.00</strong>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <section class="panel">
+        <div class="section-heading">
+          <div><h2>Add a transaction</h2><p class="muted">Record an expense, saving, card payment or investment.</p></div>
+        </div>
+        <form id="transactionForm">
+          <input type="hidden" id="editId">
+          <label for="description">Description</label>
+          <input id="description" type="text" placeholder="e.g. Groceries" required maxlength="60">
+          <div class="form-row">
+            <div>
+              <label for="amount">Amount (Rs.)</label>
+              <input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+            </div>
+            <div>
+              <label for="type">Type</label>
+              <select id="type">
+                <option value="expense">Expense</option>
+                <option value="saving">Saving</option>
+                <option value="card">Credit card payment</option>
+                <option value="investment">Investment</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="category">Category</label>
+              <select id="category">
+                <option>Food</option><option>Transport</option><option>Shopping</option>
+                <option>Bills</option><option>Health</option><option>Education</option>
+                <option>Entertainment</option><option>Personal</option><option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="date">Date</label>
+              <input id="date" type="date" required>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="button primary" id="submitTransaction" type="submit">Add transaction</button>
+            <button class="button secondary hidden" id="cancelEdit" type="button">Cancel edit</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div><h2>Money overview</h2><p class="muted">How your salary is being used.</p></div>
+        </div>
+        <div class="progress-label"><span>Expenses</span><strong id="expensePercent">0%</strong></div>
+        <div class="progress-track"><div id="expenseBar" class="progress-fill expense-fill"></div></div>
+        <div class="progress-label"><span>Savings and investments</span><strong id="savingPercent">0%</strong></div>
+        <div class="progress-track"><div id="savingBar" class="progress-fill saving-fill"></div></div>
+        <div class="overview-note" id="overviewNote">Add your salary and transactions to see your overview.</div>
+        <div class="quick-totals">
+          <div><span>Credit card payments</span><strong id="cardTotal">Rs. 0.00</strong></div>
+          <div><span>Investments</span><strong id="investmentTotal">Rs. 0.00</strong></div>
+          <div><span>Savings</span><strong id="savingsTotal">Rs. 0.00</strong></div>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel transactions-panel">
+      <div class="section-heading transaction-heading">
+        <div><h2>Transactions</h2><p class="muted">Edit or delete anything you have recorded.</p></div>
+        <div class="filters">
+          <button id="downloadMonth" class="button primary" type="button">Download monthly sheet</button>
+          <input id="search" type="search" placeholder="Search transactions...">
+          <select id="filterType">
+            <option value="all">All types</option><option value="expense">Expenses</option>
+            <option value="saving">Savings</option><option value="card">Card payments</option>
+            <option value="investment">Investments</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Description</th><th>Category</th><th>Date</th><th>Type</th><th class="right">Amount</th><th>Actions</th></tr></thead>
+          <tbody id="transactionList"></tbody>
+        </table>
+      </div>
+      <p id="emptyState" class="empty-state">No transactions yet. Add your first transaction above.</p>
+    </section>
+  </main>
+  <footer>My Money Manager <span>·</span> Your data is saved in this browser.</footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root{--bg:#f5f7fb;--surface:#fff;--text:#172033;--muted:#788196;--line:#e8ebf2;--primary:#5b67e8;--green:#168b67;--red:#df5c66;--purple:#8b68d8;--shadow:0 8px 28px rgba(28,39,70,.055)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px}
+.topbar,main,footer{width:min(1120px,calc(100% - 40px));margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:42px 0 28px}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--primary);margin:0 0 8px}
+h1,h2{font-family:Manrope,sans-serif;margin:0}
+h1{font-size:29px;letter-spacing:-1px}
+h2{font-size:17px;letter-spacing:-.3px}
+.muted{color:var(--muted);margin:6px 0 0;font-size:12px}
+.month-box{display:grid;gap:6px;color:var(--muted);font-size:11px;font-weight:600}
+.month-box input{width:155px}
+.panel,.summary-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.panel{padding:23px;margin-bottom:18px}
+.salary-panel{display:flex;justify-content:space-between;align-items:center}
+.salary-input{display:flex;align-items:center;gap:9px;color:var(--muted);font-weight:600}
+.salary-input input{width:155px}
+input,select{font:inherit;color:var(--text);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 11px;outline:none;min-width:0}
+input:focus,select:focus{border-color:#9ba3f4;box-shadow:0 0 0 3px rgba(91,103,232,.09)}
+.button{border:0;border-radius:8px;padding:10px 15px;font:600 12px 'DM Sans';cursor:pointer;transition:.15s}
+.button:hover{transform:translateY(-1px)}
+.primary{background:var(--primary);color:white}
+.secondary{background:#f0f1f7;color:#596176}
+.summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.summary-card{padding:19px 20px;display:grid;gap:12px;border-top:3px solid transparent}
+.summary-card span{font-size:12px;color:var(--muted);font-weight:600}
+.summary-card strong{font:800 21px Manrope;letter-spacing:-.6px}
+.summary-card.income{border-top-color:var(--green)}.summary-card.expense{border-top-color:var(--red)}.summary-card.balance{border-top-color:var(--primary)}.summary-card.savings{border-top-color:var(--purple)}
+.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.section-heading{margin-bottom:20px}
+form{display:grid;gap:8px}
+label{font-size:11px;color:#687187;font-weight:700;margin-top:5px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-row>div{display:grid;gap:8px}
+.form-actions{display:flex;gap:8px;margin-top:10px}
+.progress-label{display:flex;justify-content:space-between;margin:19px 0 8px;font-size:12px;color:#687187}
+.progress-label strong{color:var(--text)}
+.progress-track{height:8px;background:#f0f1f6;border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;border-radius:20px;transition:width .25s}
+.expense-fill{background:var(--red)}.saving-fill{background:var(--purple)}
+.overview-note{font-size:12px;color:var(--muted);background:#f7f8fc;padding:12px;border-radius:8px;margin-top:19px;line-height:1.5}
+.quick-totals{display:grid;gap:12px;margin-top:18px}
+.quick-totals div{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.quick-totals strong{color:var(--text)}
+.transactions-panel{margin-top:0}
+.transaction-heading{display:flex;justify-content:space-between;align-items:center}
+.filters{display:flex;gap:8px}.filters input{width:190px}.filters select{width:135px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{text-align:left;color:#8991a3;font-size:10px;text-transform:uppercase;letter-spacing:.7px;font-weight:700;padding:12px 10px;border-bottom:1px solid var(--line)}
+td{padding:14px 10px;border-bottom:1px solid #f0f1f5;font-size:12px}
+.right{text-align:right}
+.amount{font-weight:700;text-align:right}
+.type-tag{display:inline-block;padding:5px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#f1f2f8;color:#626b80}
+.type-expense{background:#fff0f0;color:#d6535e}.type-saving{background:#f2edff;color:#8059c9}.type-card{background:#fff5e8;color:#bd7b28}.type-investment{background:#eaf7f2;color:#168b67}
+.actions{display:flex;gap:6px}
+.small-btn{border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 8px;font-size:10px;cursor:pointer;color:#667086}
+.small-btn:hover{background:#f4f5fb}
+.empty-state{text-align:center;color:var(--muted);padding:25px;font-size:12px}
+.hidden{display:none}
+footer{padding:8px 0 30px;text-align:center;color:#9aa1b1;font-size:11px}
+footer span{padding:0 5px}
+@media(max-width:760px){.summary-grid{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}.salary-panel{align-items:flex-start;gap:18px;flex-direction:column}.salary-input{width:100%;flex-wrap:wrap}.transaction-heading{align-items:flex-start;gap:14px;flex-direction:column}.filters{width:100%}.filters input{flex:1;width:50%}.filters select{width:42%}.topbar{padding-top:28px}}
+@media(max-width:430px){.topbar,main,footer{width:calc(100% - 24px)}.panel{padding:17px}.summary-card{padding:15px}.summary-card strong{font-size:17px}.form-row{gap:8px}.salary-input input{flex:1}}
+
+/* Monthly report download */
+#downloadMonth{white-space:nowrap}
+@media(max-width:760px){
+  .filters{flex-wrap:wrap}
+  #downloadMonth{width:100%}
+}
